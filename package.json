@@ -1,0 +1,38 @@
+{
+  "name": "university-demo-ui",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview",
+    "seed:faculties": "tsx src/scripts/seedFaculties.ts",
+    "seed:students": "tsx src/scripts/seedApplications.ts",
+    "seed": "npm run seed:faculties && npm run seed:students",
+    "install:all": "npm install && npm --prefix server install",
+    "clean": "node -e \"const fs=require('fs'); const dirs=['node_modules','server/node_modules']; for (const d of dirs){ if(fs.existsSync(d)){ fs.rmSync(d,{recursive:true,force:true}); console.log('Removed',d); } }\"",
+    "reinstall": "npm run clean && npm run install:all",
+    "prune": "npm prune && npm --prefix server prune",
+    "dedupe": "npm dedupe && npm --prefix server dedupe"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.39.7",
+    "chart.js": "^4.4.0",
+    "html2pdf.js": "^0.10.3",
+    "jszip": "^3.10.1",
+    "pinia": "^2.1.7",
+    "uuid": "^9.0.1",
+    "vue": "^3.4.21",
+    "vue-router": "^4.3.2",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.0.0-alpha.5",
+    "@vitejs/plugin-vue": "^5.0.4",
+    "autoprefixer": "^10.4.19",
+    "tailwindcss": "^4.0.0-alpha.5",
+    "tsx": "^4.7.1",
+    "vite": "^5.1.4"
+  }
+}
